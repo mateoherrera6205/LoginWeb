@@ -1,0 +1,613 @@
+/* ============================================================
+   styles.css — AdminExpress Login
+   Autor: generado con Claude Code
+   Stack: HTML5 + CSS3 + Grid + Media Queries (sin frameworks)
+   ============================================================ */
+
+
+/* ────────────────────────────────────────────────────────────
+   1. RESET & VARIABLES GLOBALES
+   ──────────────────────────────────────────────────────────── */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Paleta principal */
+  --color-brand:       #2563EB;   /* azul primario */
+  --color-brand-dark:  #1D4ED8;   /* azul hover */
+  --color-brand-light: #EFF6FF;   /* azul muy suave */
+  --color-white:       #FFFFFF;
+  --color-bg:          #F8FAFC;
+
+  /* Tipografía */
+  --color-text-primary:   #0F172A;
+  --color-text-secondary: #64748B;
+  --color-text-muted:     #94A3B8;
+
+  /* Bordes e inputs */
+  --color-border:      #E2E8F0;
+  --color-border-focus:#2563EB;
+
+  /* Sombras */
+  --shadow-card: 0 20px 60px rgba(15, 23, 42, 0.10),
+                 0  4px 16px rgba(15, 23, 42, 0.06);
+  --shadow-btn:  0  4px 14px rgba(37, 99, 235, 0.40);
+
+  /* Espaciado */
+  --radius-input: 10px;
+  --radius-btn:   10px;
+  --radius-card:  20px;
+
+  /* Tipografía base */
+  --font: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+html, body {
+  height: 100%;
+  font-family: var(--font);
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+
+/* ────────────────────────────────────────────────────────────
+   2. LAYOUT PRINCIPAL — CSS GRID
+   ──────────────────────────────────────────────────────────────
+   .login-grid define la cuadrícula de dos columnas:
+     - columna 1 (branding): 45% del ancho
+     - columna 2 (formulario): el resto (1fr)
+   En móviles, colapsa a una sola columna.
+   ──────────────────────────────────────────────────────────── */
+
+.login-grid {
+  display: grid;
+
+  /*
+    GRID COLUMNS — Desktop:
+    - 45% para el branding
+    - El resto para el formulario
+  */
+  grid-template-columns: 45% 1fr;
+  grid-template-rows: 1fr;
+
+  min-height: 100vh;
+  width: 100%;
+
+  /* Animación de entrada al cargar la página */
+  animation: fadeIn 0.6s ease both;
+}
+
+
+/* ────────────────────────────────────────────────────────────
+   3. COLUMNA IZQUIERDA — BRANDING
+   ──────────────────────────────────────────────────────────── */
+
+.login-grid__branding {
+  position: relative;
+  overflow: hidden;
+
+  /* Gradiente azul */
+  background: linear-gradient(145deg, #1E40AF 0%, #2563EB 50%, #3B82F6 100%);
+
+  /* Centrar contenido con flexbox interno */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 3rem 2.5rem;
+}
+
+/* Contenedor del contenido de branding */
+.branding__inner {
+  position: relative;
+  z-index: 2;          /* Por encima de los blobs decorativos */
+  text-align: center;
+  color: var(--color-white);
+  max-width: 340px;
+
+  /* Animación de entrada ligeramente retrasada */
+  animation: slideInLeft 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+/* Icono SVG del producto */
+.branding__icon {
+  display: inline-flex;
+  margin-bottom: 1.5rem;
+}
+
+.branding__icon svg {
+  width: 72px;
+  height: 72px;
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,0.20));
+}
+
+/* Título principal del branding */
+.branding__title {
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 0.75rem;
+}
+
+.branding__title span {
+  opacity: 0.85;
+}
+
+/* Tagline */
+.branding__tagline {
+  font-size: 0.975rem;
+  font-weight: 400;
+  opacity: 0.75;
+  margin-bottom: 2.5rem;
+  line-height: 1.5;
+}
+
+/* Lista de características */
+.branding__features {
+  list-style: none;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.branding__feature-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+.branding__feature-icon {
+  font-size: 0.6rem;
+  opacity: 0.7;
+}
+
+/* ── Blobs decorativos de fondo ── */
+.branding__blob {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.07);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.branding__blob--1 {
+  width: 380px;
+  height: 380px;
+  bottom: -120px;
+  right: -100px;
+}
+
+.branding__blob--2 {
+  width: 260px;
+  height: 260px;
+  top: -80px;
+  left: -80px;
+}
+
+
+/* ────────────────────────────────────────────────────────────
+   4. COLUMNA DERECHA — ÁREA DEL FORMULARIO
+   ──────────────────────────────────────────────────────────── */
+
+.login-grid__form {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: var(--color-white);
+  padding: 3rem 2rem;
+}
+
+/* Tarjeta del formulario */
+.form-card {
+  width: 100%;
+  max-width: 420px;
+
+  /* Animación de entrada */
+  animation: slideInRight 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+/* Encabezado */
+.form-card__header {
+  margin-bottom: 2rem;
+}
+
+.form-card__title {
+  font-size: clamp(1.6rem, 2.5vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.form-card__subtitle {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+
+/* ────────────────────────────────────────────────────────────
+   5. FORMULARIO — CAMPOS E INPUTS
+   ──────────────────────────────────────────────────────────── */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Grupo: label + input */
+.form__group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form__label {
+  font-size: 0.825rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  letter-spacing: 0.01em;
+}
+
+/* Wrapper para el icono + input */
+.form__input-wrapper {
+  position: relative;
+}
+
+/* Icono SVG a la izquierda del input */
+.form__icon {
+  position: absolute;
+  top: 50%;
+  left: 0.875rem;
+  transform: translateY(-50%);
+  width: 17px;
+  height: 17px;
+  color: var(--color-text-muted);
+  pointer-events: none;
+
+  /* Hereda el color del SVG fill="currentColor" */
+  display: flex;
+  align-items: center;
+}
+
+.form__icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Input base */
+.form__input {
+  width: 100%;
+  padding: 0.8rem 1rem 0.8rem 2.75rem;  /* padding-left para el icono */
+  font-family: var(--font);
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--color-text-primary);
+
+  background-color: var(--color-brand-light);
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-input);
+
+  outline: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+.form__input::placeholder {
+  color: var(--color-text-muted);
+}
+
+/* Estado :focus */
+.form__input:focus {
+  border-color: var(--color-border-focus);
+  background-color: var(--color-white);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.10);
+}
+
+/* Estado :hover (sin foco) */
+.form__input:hover:not(:focus) {
+  border-color: var(--color-border);
+  background-color: var(--color-white);
+}
+
+/* Área de extras (forgot password) */
+.form__extras {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -0.25rem;
+}
+
+/* Links */
+.form__link {
+  color: var(--color-brand);
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-decoration: none;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+  text-underline-offset: 3px;
+}
+
+.form__link:hover {
+  color: var(--color-brand-dark);
+  text-decoration: underline;
+}
+
+.form__link--small {
+  font-size: 0.82rem;
+}
+
+
+/* ────────────────────────────────────────────────────────────
+   6. BOTÓN PRINCIPAL — SIGN IN
+   ──────────────────────────────────────────────────────────── */
+
+.form__btn {
+  width: 100%;
+  padding: 0.875rem 1.5rem;
+  margin-top: 0.25rem;
+
+  font-family: var(--font);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--color-white);
+
+  background-color: var(--color-brand);
+  border: none;
+  border-radius: var(--radius-btn);
+  cursor: pointer;
+
+  box-shadow: var(--shadow-btn);
+
+  /* Transición suave en hover y active */
+  transition: background-color 0.2s ease, transform 0.15s ease,
+              box-shadow 0.2s ease;
+}
+
+.form__btn:hover {
+  background-color: var(--color-brand-dark);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.50);
+  transform: translateY(-1px);
+}
+
+.form__btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+}
+
+/* Footer del formulario */
+.form-card__footer {
+  margin-top: 2rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}
+
+
+/* ────────────────────────────────────────────────────────────
+   7. ANIMACIONES DE ENTRADA
+   ──────────────────────────────────────────────────────────── */
+
+/* Fade general de la página */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Deslizamiento del branding desde la izquierda */
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Deslizamiento del formulario desde la derecha */
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+
+/* ============================================================
+   8. MEDIA QUERIES — RESPONSIVE DESIGN
+   ============================================================
+
+   Breakpoints:
+   - Móvil:   ≤ 768px
+   - Tablet:  769px – 1023px
+   - Desktop: ≥ 1024px  (estilos base ya definidos arriba)
+
+   ============================================================ */
+
+
+/* ──────────────────────────────────────────────────────────
+   8A. TABLET — 769px a 1023px
+   ────────────────────────────────────────────────────────── */
+
+@media (min-width: 769px) and (max-width: 1023px) {
+
+  /*
+    GRID: En tablet mantenemos dos columnas pero ajustamos
+    la proporción para que el branding sea más compacto.
+    50/50 queda mejor en pantallas intermedias.
+  */
+  .login-grid {
+    grid-template-columns: 40% 1fr;
+  }
+
+  /* Branding: reducir padding y tamaños */
+  .login-grid__branding {
+    padding: 2rem 1.75rem;
+  }
+
+  .branding__inner {
+    max-width: 280px;
+  }
+
+  .branding__icon svg {
+    width: 56px;
+    height: 56px;
+  }
+
+  .branding__features {
+    gap: 0.625rem;
+  }
+
+  .branding__feature-item {
+    font-size: 0.82rem;
+  }
+
+  /* Formulario: ajustar padding */
+  .login-grid__form {
+    padding: 2.5rem 1.75rem;
+  }
+
+  .form-card {
+    max-width: 380px;
+  }
+}
+
+
+/* ──────────────────────────────────────────────────────────
+   8B. MÓVIL — ≤ 768px
+   ────────────────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+
+  /*
+    GRID: En móvil colapsamos a UNA sola columna.
+    La columna del branding desaparece y el formulario
+    ocupa todo el ancho.
+  */
+  .login-grid {
+    grid-template-columns: 1fr;   /* Una sola columna */
+    grid-template-rows: 1fr;
+    min-height: 100vh;
+  }
+
+  /* ── Ocultar completamente el branding en móvil ── */
+  .login-grid__branding {
+    display: none;
+  }
+
+  /*
+    FORMULARIO: Ocupa todo el ancho.
+    Centramos vertical y horizontalmente.
+  */
+  .login-grid__form {
+    grid-column: 1 / -1;   /* Ocupa toda la cuadrícula */
+    padding: 2rem 1.25rem;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(160deg, var(--color-brand-light) 0%, var(--color-white) 60%);
+  }
+
+  .form-card {
+    width: 100%;
+    max-width: 100%;
+
+    /* Tarjeta con sombra en móvil para dar profundidad */
+    background: var(--color-white);
+    border-radius: var(--radius-card);
+    padding: 2rem 1.5rem;
+    box-shadow: var(--shadow-card);
+
+    /* Animación: en móvil solo fade, sin deslizamiento lateral */
+    animation: fadeIn 0.5s ease 0.1s both;
+  }
+
+  /* Inputs al 100% (ya lo son, pero reforzamos) */
+  .form__input {
+    width: 100%;
+    padding: 0.875rem 1rem 0.875rem 2.75rem;
+    font-size: 1rem;        /* Mínimo 16px para evitar zoom en iOS */
+  }
+
+  /* Botón al 100% y ligeramente más alto para touch */
+  .form__btn {
+    padding: 1rem 1.5rem;
+    font-size: 1rem;
+    width: 100%;
+  }
+
+  /* Título más pequeño en móvil */
+  .form-card__title {
+    font-size: 1.6rem;
+  }
+
+  /* Un pequeño logo textual en la parte superior del card (móvil only) */
+  .form-card__header::before {
+    content: "AdminExpress — Panel de Control";
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-brand);
+    margin-bottom: 1.25rem;
+  }
+}
+
+
+/* ──────────────────────────────────────────────────────────
+   8C. DESKTOP GRANDE — ≥ 1280px
+   Ajustes opcionales para pantallas muy anchas
+   ────────────────────────────────────────────────────────── */
+
+@media (min-width: 1280px) {
+
+  .login-grid {
+    grid-template-columns: 42% 1fr;
+  }
+
+  .login-grid__branding {
+    padding: 4rem 3rem;
+  }
+
+  .branding__inner {
+    max-width: 380px;
+  }
+
+  .login-grid__form {
+    padding: 4rem 3rem;
+  }
+
+  .form-card {
+    max-width: 440px;
+  }
+}
+
+
+/* ──────────────────────────────────────────────────────────
+   8D. PREFERENCIA: SIN ANIMACIONES (accesibilidad)
+   ────────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

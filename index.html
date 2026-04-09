@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AdminExpress — Iniciar Sesión</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!--
+    LAYOUT PRINCIPAL
+    ─────────────────
+    .login-grid → contenedor CSS Grid de dos columnas:
+      - columna izquierda: branding
+      - columna derecha:   formulario
+  -->
+  <main class="login-grid">
+
+    <!-- ══════════════════════════════════════════
+         COLUMNA IZQUIERDA — BRANDING
+         Oculta en móviles (≤ 768px)
+         ══════════════════════════════════════════ -->
+    <section class="login-grid__branding" aria-hidden="true">
+      <div class="branding__inner">
+
+        <!-- Icono decorativo superior -->
+        <div class="branding__icon">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="64" height="64" rx="16" fill="rgba(255,255,255,0.15)" />
+            <path
+              d="M20 44 L32 20 L44 44"
+              stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+            />
+            <path
+              d="M23 38 H41"
+              stroke="white" stroke-width="3" stroke-linecap="round"
+            />
+          </svg>
+        </div>
+
+        <!-- Nombre del producto -->
+        <h1 class="branding__title">Admin<span>Express</span></h1>
+        <p class="branding__tagline">Tu panel de administración todo en uno</p>
+
+        <!-- Puntos decorativos de características -->
+        <ul class="branding__features">
+          <li class="branding__feature-item">
+            <span class="branding__feature-icon">✦</span>
+            Analíticas en tiempo real
+          </li>
+          <li class="branding__feature-item">
+            <span class="branding__feature-icon">✦</span>
+            Herramientas de colaboración
+          </li>
+          <li class="branding__feature-item">
+            <span class="branding__feature-icon">✦</span>
+            Reportes avanzados
+          </li>
+        </ul>
+
+        <!-- Elipses decorativas de fondo -->
+        <div class="branding__blob branding__blob--1" aria-hidden="true"></div>
+        <div class="branding__blob branding__blob--2" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         COLUMNA DERECHA — FORMULARIO
+         Ocupa 100% en móviles
+         ══════════════════════════════════════════ -->
+    <section class="login-grid__form">
+      <div class="form-card">
+
+        <!-- Encabezado del formulario -->
+        <header class="form-card__header">
+          <h2 class="form-card__title">Iniciar Sesión 👇</h2>
+          <p class="form-card__subtitle">
+            ¡Bienvenido de vuelta! Ingresa tus credenciales para continuar.
+          </p>
+        </header>
+
+        <!-- Formulario de login -->
+        <form class="form" action="#" method="post" novalidate>
+
+          <!-- Campo Email -->
+          <div class="form__group">
+            <label class="form__label" for="email">Correo electrónico</label>
+            <div class="form__input-wrapper">
+              <!-- Icono SVG inline (sin JS ni frameworks) -->
+              <span class="form__icon" aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+                  <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+                </svg>
+              </span>
+              <input
+                class="form__input"
+                type="email"
+                id="email"
+                name="email"
+                placeholder="tu@correo.com"
+                autocomplete="email"
+                required
+              />
+            </div>
+          </div>
+
+          <!-- Campo Password -->
+          <div class="form__group">
+            <label class="form__label" for="password">Contraseña</label>
+            <div class="form__input-wrapper">
+              <span class="form__icon" aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd"
+                    d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+              </span>
+              <input
+                class="form__input"
+                type="password"
+                id="password"
+                name="password"
+                placeholder="••••••••"
+                autocomplete="current-password"
+                required
+              />
+            </div>
+          </div>
+
+          <!-- Forgot password -->
+          <div class="form__extras">
+            <a class="form__link form__link--small" href="#">¿Olvidaste tu contraseña?</a>
+          </div>
+
+          <!-- Botón Sign In -->
+          <button class="form__btn" type="submit">Ingresar</button>
+
+        </form>
+
+        <!-- Footer del formulario -->
+        <footer class="form-card__footer">
+          <p>
+            ¿No tienes una cuenta?
+            <a class="form__link" href="#">Regístrate</a>
+          </p>
+        </footer>
+
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>
